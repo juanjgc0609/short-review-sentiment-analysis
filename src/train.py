@@ -224,10 +224,8 @@ def train_and_evaluate(model_obj, model_name, X_train, y_train, X_test, y_test,
     print(f"\n Training completed in {training_time:.2f} seconds")
     
     print("\nEvaluating on test set...")
-    test_results = model_obj.model.evaluate(X_test, y_test, verbose=0)
-    
-    metrics_names = model_obj.model.metrics_names
-    test_metrics = dict(zip(metrics_names, test_results))
+    # return_dict: in Keras 3, metrics_names no longer lists each metric
+    test_metrics = model_obj.model.evaluate(X_test, y_test, verbose=0, return_dict=True)
     
     print("\n Test Set Results:")
     for metric_name, value in test_metrics.items():

@@ -50,7 +50,6 @@ turing-sentiment/
 │   └── utils.ipynb                 # Helper functions
 │
 ├── src/
-│   ├── __init__.py
 │   ├── preprocessing.py            # Text cleaning, tokenization
 │   ├── models.py                   # Model architectures
 │   ├── train.py                    # Training routines
@@ -70,9 +69,10 @@ turing-sentiment/
 │       └── LSTM_best.keras
 │
 ├── docs/
-│   ├── report.pdf                  # Final technical report
-│   ├── presentation.pdf            # Project presentation slides
-│   └── references.bib              # Bibliography
+│   └── report.md                   # Final technical report
+│
+├── test/
+│   └── smoke_test.py               # Checks preprocessing, training and evaluation
 │
 ├── prompts/
 │   ├── prompt_logs.txt             # AI tool usage logs
@@ -88,7 +88,7 @@ turing-sentiment/
 ## Getting Started
 
 ### Prerequisites
-- Python 3.8+
+- Python 3.12
 - pip package manager
 - CUDA-compatible GPU (optional, for faster training)
 
@@ -121,6 +121,10 @@ python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt')"
 ---
 
 ## Running the Project
+
+The `.npy` arrays and the trained models are not in the repository: notebooks 01 and 03 create them.
+
+To check the modules without the full training, run `python -m pytest test/smoke_test.py`.
 
 ### Step 1: Exploratory Data Analysis
 bash
@@ -302,8 +306,7 @@ This project explores the relationship between classical Turing Machine concepts
 
 ## Documentation
 
-- *Report*: See docs/report.pdf for comprehensive methodology, results, and analysis (2-4 pages)
-- *Presentation*: See docs/presentation.pdf for 10-minute technical presentation
+- *Report*: See docs/report.md for comprehensive methodology, results, and analysis (2-4 pages)
 - *Training Logs*: See logs/training_logs.txt for complete training session records
 - *Experiment Notes*: See logs/experiment_notes.md for detailed observations and insights
 - *AI Usage*: See prompts/ for complete GenAI interaction logs
@@ -345,7 +348,7 @@ Both team members contributed equally to results analysis, project documentation
 All experiments are fully reproducible:
 1. Random seeds set for numpy and tensorflow
 2. Configuration files saved in data/processed/config.json
-3. Best model checkpoints preserved in outputs/saved_models/
+3. Best model checkpoints saved in outputs/saved_models/ when training
 4. Complete training history logged in JSON format
 5. Hyperparameter search results documented
 
@@ -366,8 +369,6 @@ jupyter notebook notebooks/04_transformer_extension.ipynb
 - Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8), 1735-1780.
 - Vaswani, A., et al. (2017). Attention is All You Need. NeurIPS.
 - Sanh, V., et al. (2019). DistilBERT, a distilled version of BERT. arXiv preprint arXiv:1910.01108.
-
-Complete bibliography available in docs/references.bib
 
 ---
 
