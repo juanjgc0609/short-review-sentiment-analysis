@@ -96,69 +96,7 @@ The Vanilla RNN underperformed both advanced architectures with 71.67% accuracy 
 
 All neural network models significantly exceeded the baseline performance of 66.67% F1-score. The Dense NN achieved a 22.17% improvement, the LSTM a 19.80% improvement, and the Vanilla RNN a 7.92% improvement. Both Dense NN and LSTM surpassed the target improvement threshold of 15%, demonstrating successful learning of meaningful sentiment patterns.
 
-![Figure 14: Training loss comparison reveals distinct learning dynamics, with LSTM and RNN converging rapidly while Dense NN shows gradual improvement, and validation loss patterns indicating different generalization behaviors.](/poutputs/figures/training_loss_comparison.png)
-
-The Dense NN's superior performance represents a noteworthy finding, as it outperformed the more sophisticated LSTM architecture by 1.58% F1-score while training 8 times faster (9.04 seconds versus 73.02 seconds). This success can be attributed to several factors. The dataset's characteristics, particularly the short average sequence length of 6.20 words after preprocessing, reduced the advantage of sequential processing. The Dense NN's three-layer architecture with global average pooling effectively captured sentiment through word presence rather than word order. Optimal hyperparameter configuration with moderate dropout (0.3) and light regularization (0.0005) provided sufficient model capacity without overfitting. The model's simplicity matched the data complexity, demonstrating that architectural sophistication should align with task requirements.
-
-The LSTM's strong performance validated its design for capturing long-range dependencies and handling sequential information. Bidirectional processing proved critical, as non-bidirectional configurations achieved only 50.45% validation accuracy compared to 76.46% for bidirectional variants. The model's gating mechanisms successfully managed information flow, avoiding the vanishing gradient problems that limited the Vanilla RNN. However, the marginal performance difference from Dense NN (1.58% F1-score) did not justify the 8-fold increase in training time for this particular dataset.
-
-The Vanilla RNN's underperformance highlighted the limitations of simple recurrent architectures. Despite processing sequences and maintaining hidden states, the model struggled with gradient flow during backpropagation through time. The early convergence and plateaued validation accuracy indicated that the simple recurrent mechanism could not capture the nuanced patterns necessary for accurate sentiment classification. This demonstrates that sequential processing alone is insufficient without proper memory management mechanisms.
-
-Hyperparameter optimization proved essential for all models. GridSearchCV with 3-fold cross-validation systematically explored parameter spaces, revealing that architecture depth (three layers for Dense NN), bidirectional processing (for LSTM), and regularization strength significantly impacted performance. The Dense NN's optimal configuration with three progressive layers provided the right balance of capacity and generalization. For LSTM, bidirectional processing emerged as the single most important factor, more impactful than unit count or dropout rates.
-
-From a practical deployment perspective, the Dense NN offers the best trade-off between performance and computational efficiency for short-text sentiment analysis. Its 80.33% accuracy with 9.04-second training time makes it suitable for real-time applications and resource-constrained environments. The LSTM remains valuable for scenarios requiring maximum accuracy despite higher computational costs, or when processing longer sequences where sequential relationships become more critical. The Vanilla RNN should be avoided for sentiment analysis tasks, as both Dense NN and LSTM provide superior performance with comparable or acceptable training times.
-
----
-
-## MODEL ARCHITECTURES AND TRAINING
-
-### Baseline: Dummy Classifier
-
-Four baseline strategies were implemented to establish minimum performance thresholds: most frequent (always predicting the majority class), stratified (predicting based on training distribution), uniform (random prediction), and constant (always predicting positive). The constant strategy achieved the highest baseline F1-score of 0.6667 by maximizing recall at the expense of precision, serving as the benchmark that sophisticated models must exceed.
-
-### Dense Neural Network
-
-The Dense NN architecture employs a feedforward design with an embedding layer of 128 dimensions, global average pooling to aggregate sequential information, three dense layers with 128, 64, and 32 units respectively using ReLU activation, dropout regularization at 30%, L2 regularization with coefficient 0.0005, and a sigmoid output layer for binary classification. The model contains 617,729 trainable parameters.
-
-Training utilized the Adam optimizer with learning rate 0.001, binary cross-entropy loss, batch size of 32, and maximum 50 epochs with early stopping. Hyperparameter tuning via GridSearchCV with 3-fold cross-validation explored 12 configurations, identifying the optimal three-layer architecture with moderate dropout and light regularization. The model trained in 9.04 seconds, converging at epoch 22 with validation accuracy of 80.21%.
-
-### Vanilla RNN
-
-The vanilla RNN processes sequences using a SimpleRNN layer with 64 units, maintaining hidden states to capture sequential dependencies. The architecture includes an embedding layer of 128 dimensions, the SimpleRNN layer with L2 regularization of 0.0005 on kernel and recurrent weights, 30% dropout, and a sigmoid output layer. The model contains 605,313 parameters.
-
-Training configuration matched the Dense NN with Adam optimizer and binary cross-entropy loss. Hyperparameter tuning explored 8 configurations via GridSearchCV, determining that 64 units with moderate dropout performed best. The model trained rapidly in 7.40 seconds but converged very early at epoch 3, achieving validation accuracy of 67.50%. This early convergence suggested limited learning capacity, likely due to vanishing gradient problems inherent in simple recurrent architectures.
-
-### LSTM Network
-
-The LSTM architecture addresses vanishing gradient limitations through gating mechanisms and bidirectional processing. The model employs an embedding layer of 128 dimensions, a bidirectional LSTM layer with 128 units per direction, 50% dropout on input connections, 20% recurrent dropout, L2 regularization of 0.001, and a sigmoid output layer. The bidirectional structure processes sequences forward and backward simultaneously, capturing context from both directions. The model contains 856,321 parameters.
-
-Extensive hyperparameter tuning explored 32 configurations over 2,435 seconds, with bidirectional processing proving critical to performance. The model achieved the highest cross-validation accuracy of 76.46% during tuning. Training required 73.02 seconds, with best performance at epoch 3 and validation accuracy of 78.33%. Despite its complexity, the LSTM demonstrated excellent convergence and generalization.
-
----
-
-## PERFORMANCE EVALUATION
-
-The following table summarizes test set performance across all models:
-
-| Model | Accuracy | Precision | Recall | F1-Score | Cohen's Kappa |
-|-------|----------|-----------|--------|----------|---------------|
-| Baseline (Constant) | 0.5000 | 0.5000 | 1.0000 | 0.6667 | 0.0000 |
-| Baseline (Stratified) | 0.5200 | 0.5208 | 0.5000 | 0.5102 | 0.0400 |
-| **Dense NN** | **0.8033** | 0.7708 | **0.8633** | **0.8145** | **0.6067** |
-| Vanilla RNN | 0.7167 | 0.7124 | 0.7267 | 0.7195 | 0.4333 |
-| LSTM | 0.7950 | 0.7846 | 0.8133 | 0.7987 | 0.5900 |
-
-The Dense Neural Network achieved the highest performance across all key metrics. With 80.33% accuracy and 81.45% F1-score, it demonstrated excellent balance between precision (77.08%) and recall (86.33%). The Cohen's Kappa of 0.6067 indicates substantial agreement beyond chance. Error analysis revealed 118 total errors with a 19.67% error rate, consisting of 77 false positives and 41 false negatives. The model exhibited low confidence on errors (0.2094 average), suggesting appropriate uncertainty calibration.
-
-The LSTM achieved strong second-place performance with 79.50% accuracy and 79.87% F1-score. Its bidirectional architecture provided robust context understanding, resulting in balanced precision (78.46%) and recall (81.33%). The model produced 123 errors with a 20.50% error rate, showing good generalization despite having 856,321 parameters. The training dynamics revealed rapid convergence to strong performance despite architectural complexity.
-
-The Vanilla RNN underperformed both advanced architectures with 71.67% accuracy and 71.95% F1-score. While achieving the fastest training time of 7.40 seconds, the model produced 170 errors with a 28.33% error rate. The balanced error distribution between false positives (88) and false negatives (82) suggests the model struggled to learn distinctive patterns. Early convergence at epoch 3 and limited validation accuracy indicated fundamental architectural limitations from vanishing gradients.
-
----
-
-## COMPARATIVE ANALYSIS
-
-All neural network models significantly exceeded the baseline performance of 66.67% F1-score. The Dense NN achieved a 22.17% improvement, the LSTM a 19.80% improvement, and the Vanilla RNN a 7.92% improvement. Both Dense NN and LSTM surpassed the target improvement threshold of 15%, demonstrating successful learning of meaningful sentiment patterns.
+![Figure 14: Training loss comparison reveals distinct learning dynamics, with LSTM and RNN converging rapidly while Dense NN shows gradual improvement, and validation loss patterns indicating different generalization behaviors.](/outputs/figures/training_loss_comparison.png)
 
 The Dense NN's superior performance represents a noteworthy finding, as it outperformed the more sophisticated LSTM architecture by 1.58% F1-score while training 8 times faster (9.04 seconds versus 73.02 seconds). This success can be attributed to several factors. The dataset's characteristics, particularly the short average sequence length of 6.20 words after preprocessing, reduced the advantage of sequential processing. The Dense NN's three-layer architecture with global average pooling effectively captured sentiment through word presence rather than word order. Optimal hyperparameter configuration with moderate dropout (0.3) and light regularization (0.0005) provided sufficient model capacity without overfitting. The model's simplicity matched the data complexity, demonstrating that architectural sophistication should align with task requirements.
 
