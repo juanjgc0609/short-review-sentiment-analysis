@@ -1,392 +1,91 @@
 # Turing Sentiment
 
-## Sentiment Analysis with Neural Networks
-*Course*: Computability and Complexity Theory  
-*Institution*: ICESI University  
-*Project Deadline*: November 17th, 2025
+Sentiment analysis of short reviews with neural networks: a dummy baseline, a dense network, a vanilla RNN, a bidirectional LSTM and a fine-tuned DistilBERT, compared on the UCI Sentiment Labelled Sentences dataset and related to the memory and state of a Turing machine.
 
-### Team Members
-- Juan José Gordillo - [@juanjgc0609](https://github.com/juanjgc0609)
-- Anderson Olave - [@OI22A](https://github.com/OI22A)
+Project of Computación y Estructuras Discretas III (computability and complexity), Universidad Icesi, 2025-2.
 
----
+**Team:** Juan José Gordillo ([@juanjgc0609](https://github.com/juanjgc0609)) and Anderson Olave ([@OI22A](https://github.com/OI22A)).
 
-## Project Overview
+## Results
 
-This project implements and compares multiple neural network architectures for sentiment analysis on the UCI Sentiment Labelled Sentences Dataset. We explore Dense Neural Networks, vanilla RNNs, LSTM networks, and Transformer-based models, connecting these modern architectures with classical Turing Machine concepts of memory, computation, and sequence processing.
+Test set of 600 sentences (300 positive, 300 negative). The values come from `outputs/metrics`.
 
-### Objectives
-- Implement and compare multiple neural architectures for sentiment classification
-- Analyze the relationship between model complexity and performance
-- Connect neural network architectures to Turing Machine concepts
-- Evaluate the impact of memory mechanisms (LSTM gates) on sequence processing
-- Assess the effectiveness of attention mechanisms in Transformers
+| Model | Accuracy | Precision | Recall | F1 | Cohen's kappa | Training time |
+|---|---|---|---|---|---|---|
+| Dense NN | 0.8033 | 0.7708 | 0.8633 | 0.8145 | 0.6067 | 9.0 s |
+| Bidirectional LSTM | 0.7950 | 0.7846 | 0.8133 | 0.7987 | 0.5900 | 73.0 s |
+| Vanilla RNN | 0.7167 | 0.7124 | 0.7267 | 0.7195 | 0.4333 | 7.4 s |
+| Baseline, always positive | 0.5000 | 0.5000 | 1.0000 | 0.6667 | 0.0000 | |
+| Baseline, stratified | 0.5200 | 0.5208 | 0.5000 | 0.5102 | 0.0400 | |
 
----
+DistilBERT, fine-tuned in `notebooks/04_transformer_extension.ipynb`, reached a best validation accuracy of 0.9319 (epoch 3 of 5, validation set of 720 sentences). The test-set evaluation of that notebook was not saved, so its test metrics are not reported here.
 
-## Project Structure
+Main findings, explained in `docs/report.md`:
 
+- The dense network beats the LSTM on these sentences, which average 6.2 words after preprocessing: word presence matters more than word order.
+- The vanilla RNN overfits (99% training accuracy, 70% validation accuracy).
+- The pre-trained transformer is clearly ahead of the models trained from scratch.
 
-turing-sentiment/
-│
-├── README.md
-├── requirements.txt
-│
-├── data/
-│   ├── raw/                        # Original UCI dataset
-│   ├── processed/                  # Preprocessed and tokenized data
-│   │   ├── X_train.npy
-│   │   ├── X_test.npy
-│   │   ├── y_train.npy
-│   │   ├── y_test.npy
-│   │   └── config.json
-│   └── README.md
-│
-├── notebooks/
-│   ├── 01_eda.ipynb                # Exploratory Data Analysis
-│   ├── 02_baseline_model.ipynb     # DummyClassifier baseline
-│   ├── 03_dense_rnn_lstm.ipynb     # Dense NN, RNN, and LSTM models
-│   ├── 04_transformer_extension.ipynb  # Transformer (DistilBERT) implementation
-│   └── utils.ipynb                 # Helper functions
-│
-├── src/
-│   ├── preprocessing.py            # Text cleaning, tokenization
-│   ├── models.py                   # Model architectures
-│   ├── train.py                    # Training routines
-│   ├── evaluate.py                 # Evaluation metrics
-│   └── visualize.py                # Visualization utilities
-│
-├── outputs/
-│   ├── figures/                    # Training curves, comparisons
-│   ├── metrics/                    # Performance metrics (JSON)
-│   │   ├── baseline_summary.json
-│   │   ├── Dense_NN_history.json
-│   │   ├── Vanilla_RNN_history.json
-│   │   └── LSTM_history.json
-│   └── saved_models/               # Trained model checkpoints
-│       ├── Dense_NN_best.keras
-│       ├── Vanilla_RNN_best.keras
-│       └── LSTM_best.keras
-│
-├── docs/
-│   └── report.md                   # Final technical report
-│
-├── test/
-│   └── smoke_test.py               # Checks preprocessing, training and evaluation
-│
-├── prompts/
-│   ├── prompt_logs.txt             # AI tool usage logs
-│   └── AIGen_Interactions.md       # Detailed AI interaction records
-│
-└── logs/
-    ├── training_logs.txt           # Complete training session logs
-    └── experiment_notes.md         # Experimental observations and insights
+## Run
 
+Requires Python 3.12 or 3.13.
 
----
-
-## Getting Started
-
-### Prerequisites
-- Python 3.12
-- pip package manager
-- CUDA-compatible GPU (optional, for faster training)
-
-### Installation
-
-bash
-# Clone the repository
-git clone <repository url>
-cd turing-sentiment
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+python -m pytest test              # 5 checks, about 20 seconds on a CPU
+```
 
-# Download NLTK data (if needed)
-python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt')"
+The checks clean text, load the shipped tokenizer and train each network for one epoch on a small sample, so they confirm that preprocessing, models, training and evaluation work together. They do not repeat the full experiments.
 
+To repeat the experiments, open the notebooks in order with `jupyter notebook`: `01_eda`, `02_baseline_model`, `03_dense_rnn_lstm` and `04_transformer_extension` (DistilBERT needs `torch` and `transformers`, listed at the end of `requirements.txt`). The notebooks read `data/processed` and write metrics and figures to `outputs`; trained models go to `outputs/saved_models`, which is not in the repository.
 
-### Dataset Setup
-1. Download the dataset from [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Sentiment+Labelled+Sentences)
-2. Extract the files into data/raw/
-3. The dataset contains three files:
-   - amazon_cells_labelled.txt
-   - imdb_labelled.txt
-   - yelp_labelled.txt
+## Structure
 
----
+| Path | Contents |
+|---|---|
+| `src/preprocessing.py` | Text cleaning, tokenizer and data loading |
+| `src/models.py` | Dense, RNN and LSTM architectures |
+| `src/train.py` | Grid search and training with early stopping |
+| `src/evaluate.py` | Metrics, confusion matrices and error analysis |
+| `src/visualize.py` | Training curves and comparison charts |
+| `notebooks` | Analysis, baseline, neural models and transformer |
+| `data/processed` | Train and test splits, tokenizer and its configuration |
+| `outputs` | Saved metrics and figures |
+| `docs/report.md` | Technical report |
+| `logs` | Training logs and experiment notes |
+| `prompts` | Record of the generative AI use required by the course |
+| `test/smoke_test.py` | Integration checks |
 
-## Running the Project
+The raw files of the dataset are not included; `data/README.md` explains where to download them.
 
-The `.npy` arrays and the trained models are not in the repository: notebooks 01 and 03 create them.
+## Models
 
-To check the modules without the full training, run `python -m pytest test/smoke_test.py`.
+| Model | Architecture | Regularisation |
+|---|---|---|
+| Dense NN | Embedding, global average pooling, dense 128-64-32 | Dropout 0.3, L2 0.0005 |
+| Vanilla RNN | Embedding, SimpleRNN 64 | Dropout 0.3, L2 0.0005 |
+| LSTM | Embedding, bidirectional LSTM 128 | Dropout 0.5, recurrent dropout 0.2, L2 0.001 |
+| DistilBERT | distilbert-base-uncased, 4 frozen layers | Learning rate 2e-5, early stopping |
 
-### Step 1: Exploratory Data Analysis
-bash
-jupyter notebook notebooks/01_eda.ipynb
+Hyperparameters of the first three were chosen with 3-fold grid search on the training set.
 
-- Analyze class distribution (balanced: 50% positive, 50% negative)
-- Examine sentence length statistics
-- Visualize vocabulary characteristics
+## Connection to Turing machines
 
-### Step 2: Baseline Model
-bash
-jupyter notebook notebooks/02_baseline_model.ipynb
+- The dense network has no sequential memory: it averages the embeddings, like a machine that only counts symbols.
+- The RNN carries a hidden state from token to token, as a machine carries its state, but vanishing gradients shorten what it can remember.
+- The LSTM gates decide what to write, keep and read, which plays the role of controlled writes on a tape.
+- Attention reads any position directly, while a Turing machine moves along the tape one cell at a time.
 
-- Establish performance baseline with DummyClassifier
-- Target to beat: F1-Score = 0.6667
+## Contributions
 
-### Step 3: Neural Models (Dense, RNN, LSTM)
-bash
-jupyter notebook notebooks/03_dense_rnn_lstm.ipynb
-
-- Hyperparameter tuning with GridSearchCV (3-fold CV)
-- Train Dense NN, Vanilla RNN, and LSTM models
-- Compare performance metrics and training dynamics
-
-### Step 4: Transformer Extension
-bash
-jupyter notebook notebooks/04_transformer_extension.ipynb
-
-- Fine-tune DistilBERT on sentiment classification
-- Compare with traditional neural architectures
-- Analyze attention mechanisms
-
-### Alternative: Run from scripts
-bash
-# Preprocess data
-python src/preprocessing.py
-
-# Train models
-python src/train.py --model dense
-python src/train.py --model rnn
-python src/train.py --model lstm
-
-# Evaluate models
-python src/evaluate.py
-
-
----
-
-## Models Implemented
-
-### 1. Baseline
-- *DummyClassifier*: Majority class strategy
-- *Purpose*: Minimum performance threshold
-- *F1-Score*: 0.6667
-
-### 2. Dense Neural Network
-- *Architecture*: Embedding → GlobalAveragePooling → Dense(128) → Dense(64) → Dense(32) → Output
-- *Parameters*: 617,729 (2.36 MB)
-- *Regularization*: Dropout (0.3), L2 (0.0005)
-- *Training Time*: ~2-3 minutes
-- *Test F1-Score*: 0.8145
-
-### 3. Vanilla RNN
-- *Architecture*: Embedding → SimpleRNN(64) → Dropout → Output
-- *Parameters*: 605,313 (2.31 MB)
-- *Regularization*: Dropout (0.3), L2 (0.0005)
-- *Training Time*: ~1-2 minutes
-- *Test F1-Score*: 0.7195
-- *Issue*: Severe overfitting observed
-
-### 4. LSTM Network
-- *Architecture*: Embedding → Bidirectional LSTM(128) → Dropout(0.5) → Output
-- *Parameters*: 856,321 (3.27 MB)
-- *Regularization*: Dropout (0.5), Recurrent Dropout (0.2), L2 (0.001)
-- *Training Time*: ~45 minutes
-- *Test F1-Score*: 0.7987
-
-### 5. Transformer (DistilBERT)
-- *Architecture*: distilbert-base-uncased (pre-trained)
-- *Parameters*: ~67M
-- *Fine-tuning*: 5 epochs, batch size 16, learning rate 2e-5
-- *Training Time*: ~18 minutes
-- *Test F1-Score*: 0.9268
-- *Best Performance*: Epoch 3 (Val Acc: 0.9319)
-
----
-
-## Results Summary
-
-### Final Model Rankings
-
-| Model | Accuracy | Precision | Recall | F1-Score | Cohen's Kappa | Parameters | Training Time |
-|-------|----------|-----------|--------|----------|---------------|------------|---------------|
-| *Transformer* | *0.9267* | *0.9270* | *0.9267* | *0.9268* | *0.8533* | 67M | ~18 min |
-| *Dense NN* | *0.8033* | *0.8078* | *0.8033* | *0.8145* | *0.6067* | 617K | ~3 min |
-| *LSTM* | *0.7950* | *0.7954* | *0.7950* | *0.7987* | *0.5900* | 856K | ~45 min |
-| *Vanilla RNN* | *0.7167* | *0.7168* | *0.7167* | *0.7195* | *0.4333* | 605K | ~2 min |
-| *Baseline* | *0.5500* | *0.5000* | *0.5500* | *0.6667* | *0.0000* | - | <1 min |
-
-### Key Findings
-
-1. *Transformer Dominance*: DistilBERT achieved 92.68% F1-score, outperforming all traditional models by 11+ percentage points
-2. *Dense NN Surprise*: Simple Dense NN outperformed LSTM among traditional architectures (81.45% vs 79.87%)
-3. *LSTM vs RNN*: Bidirectional LSTM with gating mechanisms significantly outperformed vanilla RNN (79.87% vs 71.95%)
-4. *Vanilla RNN Limitations*: Severe overfitting (94% train, 67% validation) due to vanishing gradient problems
-5. *Efficiency Trade-off*: Dense NN offers best performance-to-speed ratio among traditional models
-
-### Performance Improvements over Baseline
-
-- Transformer: +26.01 percentage points (39% relative improvement)
-- Dense NN: +14.78 percentage points (22% relative improvement)
-- LSTM: +13.20 percentage points (20% relative improvement)
-- Vanilla RNN: +5.28 percentage points (8% relative improvement)
-
-### Error Analysis
-
-| Model | Total Errors | False Positives | False Negatives | Error Rate | Avg Error Confidence |
-|-------|--------------|-----------------|-----------------|------------|---------------------|
-| Dense NN | 118 | 77 (65.3%) | 41 (34.7%) | 19.67% | 0.2094 |
-| Vanilla RNN | 170 | 88 (51.8%) | 82 (48.2%) | 28.33% | 0.2680 |
-| LSTM | 123 | 67 (54.5%) | 56 (45.5%) | 20.50% | 0.2166 |
-
----
-
-## Connection to Turing Machines
-
-This project explores the relationship between classical Turing Machine concepts and modern neural architectures:
-
-### Memory Mechanisms
-- *Dense NN*: Fixed-size memory through embedding averaging (no sequential memory)
-- *Vanilla RNN*: Sequential memory with limited capacity (vanishing gradients)
-- *LSTM*: Selective memory with read/write gates (analogous to TM tape operations)
-- *Transformer*: Attention-based memory with O(1) access to any position
-
-### Computational Models
-- *Sequential Processing*: RNN/LSTM process tokens one-by-one like TM tape reading
-- *Parallel Processing*: Dense NN and Transformers process entire sequences simultaneously
-- *State Transitions*: RNN hidden states analogous to TM state changes
-- *Gating Mechanisms*: LSTM gates simulate conditional read/write operations
-
-### Computational Power
-- *Turing Completeness*: RNNs theoretically Turing complete with infinite precision
-- *Practical Limitations*: Gradient issues restrict vanilla RNN effective memory span
-- *Memory Extensions*: LSTM gates extend practical computational capacity
-- *Attention Superiority*: Transformers provide non-sequential access unlike linear TM tape
-
----
-
-## Hyperparameter Tuning
-
-### GridSearchCV Configuration
-- *Cross-Validation*: 3-fold stratified
-- *Scoring Metric*: Accuracy
-- *Search Strategy*: Exhaustive grid search
-
-### Best Configurations Found
-
-*Dense Neural Network* (12 combinations, 84 seconds)
-- Dense units: [128, 64, 32]
-- Dropout: 0.3
-- L2 regularization: 0.0005
-- CV Accuracy: 0.6583
-
-*Vanilla RNN* (8 combinations, 76 seconds)
-- RNN units: 64
-- Dropout: 0.3
-- L2 regularization: 0.0005
-- CV Accuracy: 0.6412
-
-*LSTM Network* (32 combinations, 2435 seconds)
-- LSTM units: 128
-- Bidirectional: True
-- Dropout: 0.5
-- Recurrent dropout: 0.2
-- L2 regularization: 0.001
-- CV Accuracy: 0.7646
-
----
-
-## Documentation
-
-- *Report*: See docs/report.md for comprehensive methodology, results, and analysis (2-4 pages)
-- *Training Logs*: See logs/training_logs.txt for complete training session records
-- *Experiment Notes*: See logs/experiment_notes.md for detailed observations and insights
-- *AI Usage*: See prompts/ for complete GenAI interaction logs
-
----
-
-## AI Tool Usage
-
-This project was developed with collaboration from Generative AI tools following Level 3 guidelines:
-- AI assisted with code scaffolding, debugging, and documentation
-- All AI-generated content was critically reviewed, modified, and validated by team members
-- Complete interaction logs available in prompts/ directory demonstrate iterative refinement
-- Final implementations showcase conceptual understanding and technical mastery
-- Team members can explain and modify all code independently
-
----
-
-## Team Contributions
-
-- *Juan José Gordillo*: Data preprocessing pipeline, EDA implementation, baseline model setup, hyperparameter tuning framework, Dense NN implementation
-- *Anderson Olave*: Vanilla RNN and LSTM implementation, training infrastructure, Transformer extension, evaluation metrics, visualization tools, error analysis, documentation and report writing
-
-Both team members contributed equally to results analysis, project documentation, and presentation preparation.
-
----
-
-## Repository Statistics
-
-- *Total Commits*: 10+ (with 1-hour minimum intervals)
-- *Languages*: Python (Jupyter Notebooks, Scripts)
-- *Frameworks*: TensorFlow/Keras, Hugging Face Transformers, scikit-learn
-- *Dataset Size*: 3,000 sentences (Amazon, IMDB, Yelp)
-- *Train/Test Split*: 2,400 / 600 samples (80/20)
-
----
-
-## Reproducibility
-
-All experiments are fully reproducible:
-1. Random seeds set for numpy and tensorflow
-2. Configuration files saved in data/processed/config.json
-3. Best model checkpoints saved in outputs/saved_models/ when training
-4. Complete training history logged in JSON format
-5. Hyperparameter search results documented
-
-To reproduce results:
-bash
-# Run all notebooks in sequence
-jupyter notebook notebooks/01_eda.ipynb
-jupyter notebook notebooks/02_baseline_model.ipynb
-jupyter notebook notebooks/03_dense_rnn_lstm.ipynb
-jupyter notebook notebooks/04_transformer_extension.ipynb
-
-
----
+- Juan José Gordillo: preprocessing pipeline, exploratory analysis, baseline, hyperparameter search and dense network.
+- Anderson Olave: RNN and LSTM, training infrastructure, transformer, evaluation, visualisation, error analysis and report.
 
 ## References
 
-- Kotzias, D., Denil, M., de Freitas, N., & Smyth, P. (2015). From Group to Individual Labels using Deep Features. KDD.
-- Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8), 1735-1780.
+- Kotzias, D., Denil, M., de Freitas, N., and Smyth, P. (2015). From Group to Individual Labels using Deep Features. KDD.
+- Hochreiter, S., and Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8), 1735-1780.
 - Vaswani, A., et al. (2017). Attention is All You Need. NeurIPS.
-- Sanh, V., et al. (2019). DistilBERT, a distilled version of BERT. arXiv preprint arXiv:1910.01108.
-
----
-
-## Contact
-
-For questions or issues, please contact any team member:
-- Juan José Gordillo
-- Anderson Olave
-
----
-
-## License
-
-This project is developed for academic purposes as part of the Computability and Complexity Theory course at ICESI University.
-
----
-
-*Last Updated*: November 2024  
-*Project Status*: Completed  
-*Final Models*: Dense NN, Vanilla RNN, LSTM, Transformer (DistilBERT)  
-*Best Performance*: 92.68% F1-Score (Transformer)
+- Sanh, V., et al. (2019). DistilBERT, a distilled version of BERT. arXiv:1910.01108.
