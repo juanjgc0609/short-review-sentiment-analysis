@@ -23,12 +23,10 @@ class DenseNN:
             layers.Input(shape=(self.max_length,)),
             layers.Embedding(self.vocab_size, self.embedding_dim),
             layers.GlobalAveragePooling1D(),
-            layers.Dense(self.dense_units[0], activation='relu', 
-                        kernel_regularizer=l2(self.l2_reg)),
-            layers.Dropout(self.dropout_rate),
-            layers.Dense(self.dense_units[1], activation='relu', 
-                        kernel_regularizer=l2(self.l2_reg)),
-            layers.Dropout(self.dropout_rate),
+            *[layer
+              for units in self.dense_units
+              for layer in (layers.Dense(units, activation='relu', kernel_regularizer=l2(self.l2_reg)),
+                            layers.Dropout(self.dropout_rate))],
             layers.Dense(1, activation='sigmoid')
         ])
         return self.model

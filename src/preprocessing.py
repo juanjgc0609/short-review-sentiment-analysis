@@ -3,16 +3,23 @@ import string
 import pandas as pd
 import numpy as np
 import json
-from nltk.corpus import stopwords
-import tensorflow as tf
+import nltk
 from tensorflow import keras
 
-try:
-    from nltk.corpus import stopwords
-    STOPWORDS = set(stopwords.words('english'))
-except Exception as e:
-    print("NLTK stopwords no disponibles, creando set vacío. Error:", e)
-    STOPWORDS = set()
+
+def _load_stopwords():
+    """English NLTK stopwords, downloaded on first use if they are missing."""
+    try:
+        return set(nltk.corpus.stopwords.words('english'))
+    except LookupError:
+        if not nltk.download('stopwords', quiet=True):
+            raise RuntimeError(
+                "NLTK stopwords are not installed; run: python -m nltk.downloader stopwords"
+            )
+        return set(nltk.corpus.stopwords.words('english'))
+
+
+STOPWORDS = _load_stopwords()
 
 
 def clean_text(text, lowercase=True, remove_punctuation=True, remove_numbers=False):
