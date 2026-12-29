@@ -1,0 +1,1231 @@
+[
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.8290278753112682,
+    "f1_std": 0.01266660285656908,
+    "accuracy_mean": 0.8279166666666666,
+    "accuracy_std": 0.013856907623596575,
+    "seconds": 15.7
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.8289327224887714,
+    "f1_std": 0.015569238500080705,
+    "accuracy_mean": 0.8270833333333334,
+    "accuracy_std": 0.018066236157232313,
+    "seconds": 18.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0,
+      "learning_rate": 0.003,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 64,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.8263030756423188,
+    "f1_std": 0.012484759606673924,
+    "accuracy_mean": 0.8258333333333333,
+    "accuracy_std": 0.009646530752325203,
+    "seconds": 15.8
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.8256261879098874,
+    "f1_std": 0.009329344500741086,
+    "accuracy_mean": 0.8237499999999999,
+    "accuracy_std": 0.010590220855949033,
+    "seconds": 19.3
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        64
+      ]
+    },
+    "f1_mean": 0.8254875675594926,
+    "f1_std": 0.01674579568807803,
+    "accuracy_mean": 0.8220833333333333,
+    "accuracy_std": 0.019834383725686487,
+    "seconds": 12.0
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 64,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.8253013721761876,
+    "f1_std": 0.009635748628139788,
+    "accuracy_mean": 0.8262499999999999,
+    "accuracy_std": 0.0071686043892022055,
+    "seconds": 18.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        64
+      ]
+    },
+    "f1_mean": 0.8229760385725315,
+    "f1_std": 0.011909322568678186,
+    "accuracy_mean": 0.82,
+    "accuracy_std": 0.014942017564200952,
+    "seconds": 10.2
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.001,
+      "learning_rate": 0.003,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        64
+      ]
+    },
+    "f1_mean": 0.822833830590144,
+    "f1_std": 0.014273393090875287,
+    "accuracy_mean": 0.82125,
+    "accuracy_std": 0.01521831863979138,
+    "seconds": 12.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 16,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.8226737488706964,
+    "f1_std": 0.01548761853692761,
+    "accuracy_mean": 0.8220833333333333,
+    "accuracy_std": 0.017006943026632106,
+    "seconds": 16.4
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.8211507653227704,
+    "f1_std": 0.010270611285691336,
+    "accuracy_mean": 0.8220833333333333,
+    "accuracy_std": 0.006263873490988729,
+    "seconds": 9.2
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.003,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.8182553473874264,
+    "f1_std": 0.009973169977896747,
+    "accuracy_mean": 0.8162500000000001,
+    "accuracy_std": 0.009446486707295495,
+    "seconds": 10.9
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8181120199287129,
+    "f1_std": 0.012042373927068884,
+    "accuracy_mean": 0.8208333333333334,
+    "accuracy_std": 0.011334558757279541,
+    "seconds": 17.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        64
+      ]
+    },
+    "f1_mean": 0.8158638532701948,
+    "f1_std": 0.009423086113094399,
+    "accuracy_mean": 0.8216666666666667,
+    "accuracy_std": 0.011531960419248363,
+    "seconds": 15.8
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.8155253579609656,
+    "f1_std": 0.0040827391875295,
+    "accuracy_mean": 0.8191666666666666,
+    "accuracy_std": 0.003061862178478962,
+    "seconds": 15.8
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0,
+      "learning_rate": 0.01,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.8146281887156901,
+    "f1_std": 0.017711579593511155,
+    "accuracy_mean": 0.8179166666666667,
+    "accuracy_std": 0.013981634779635425,
+    "seconds": 11.0
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 64,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.8140415387019109,
+    "f1_std": 0.009079814151989114,
+    "accuracy_mean": 0.8179166666666667,
+    "accuracy_std": 0.009185586535436913,
+    "seconds": 15.2
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 16,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.813327725577022,
+    "f1_std": 0.032303113977891436,
+    "accuracy_mean": 0.8179166666666667,
+    "accuracy_std": 0.02295829552325985,
+    "seconds": 11.9
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.813227556107379,
+    "f1_std": 0.021323056780023334,
+    "accuracy_mean": 0.8145833333333334,
+    "accuracy_std": 0.015590239111558102,
+    "seconds": 13.3
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.8131789510363365,
+    "f1_std": 0.03133449331226046,
+    "accuracy_mean": 0.8133333333333332,
+    "accuracy_std": 0.020982797186690296,
+    "seconds": 14.3
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 32,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.812207332078908,
+    "f1_std": 0.015960422699776645,
+    "accuracy_mean": 0.8116666666666668,
+    "accuracy_std": 0.014227809232469909,
+    "seconds": 14.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 32,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.8120235976956709,
+    "f1_std": 0.009868703417266443,
+    "accuracy_mean": 0.8079166666666667,
+    "accuracy_std": 0.006373774391990958,
+    "seconds": 13.7
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.8118672117625849,
+    "f1_std": 0.015053889102598113,
+    "accuracy_mean": 0.8137500000000001,
+    "accuracy_std": 0.011380416903123051,
+    "seconds": 12.3
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8117920267320556,
+    "f1_std": 0.008884857285574498,
+    "accuracy_mean": 0.8154166666666667,
+    "accuracy_std": 0.00807946642902723,
+    "seconds": 18.5
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.8085546013206223,
+    "f1_std": 0.016783741013221894,
+    "accuracy_mean": 0.8099999999999999,
+    "accuracy_std": 0.011516895800904368,
+    "seconds": 10.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.807107879799366,
+    "f1_std": 0.009515680649376137,
+    "accuracy_mean": 0.8095833333333335,
+    "accuracy_std": 0.007861650943380474,
+    "seconds": 17.7
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8068749389561549,
+    "f1_std": 0.009180931058432429,
+    "accuracy_mean": 0.8099999999999999,
+    "accuracy_std": 0.010491398593345148,
+    "seconds": 13.6
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0,
+      "learning_rate": 0.01,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8063784765590306,
+    "f1_std": 0.017044959386371118,
+    "accuracy_mean": 0.8099999999999999,
+    "accuracy_std": 0.013136568975362035,
+    "seconds": 13.4
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 16,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.8061917821398211,
+    "f1_std": 0.012064662323114131,
+    "accuracy_mean": 0.8087499999999999,
+    "accuracy_std": 0.010155048005794956,
+    "seconds": 12.7
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8052340439469636,
+    "f1_std": 0.01514633480015106,
+    "accuracy_mean": 0.8112499999999999,
+    "accuracy_std": 0.011975089885999919,
+    "seconds": 14.7
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8052240552285298,
+    "f1_std": 0.025702499706328298,
+    "accuracy_mean": 0.8112499999999999,
+    "accuracy_std": 0.01710872097303984,
+    "seconds": 11.4
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.01,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 16,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8001494528993117,
+    "f1_std": 0.011185621556711389,
+    "accuracy_mean": 0.8041666666666666,
+    "accuracy_std": 0.013501543121683035,
+    "seconds": 9.3
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.8000322126854436,
+    "f1_std": 0.014525874210997573,
+    "accuracy_mean": 0.8041666666666668,
+    "accuracy_std": 0.011257713405088594,
+    "seconds": 12.1
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.3,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.003,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.7996804656715415,
+    "f1_std": 0.02190439954927537,
+    "accuracy_mean": 0.7966666666666666,
+    "accuracy_std": 0.02151388440570932,
+    "seconds": 13.1
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.7985466564881811,
+    "f1_std": 0.01672467948063346,
+    "accuracy_mean": 0.8049999999999999,
+    "accuracy_std": 0.01091316737809065,
+    "seconds": 15.8
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.003,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 32,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.7984996394932364,
+    "f1_std": 0.01901285239173664,
+    "accuracy_mean": 0.7970833333333334,
+    "accuracy_std": 0.016276687487187167,
+    "seconds": 16.3
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.7975297307012987,
+    "f1_std": 0.017470260066657473,
+    "accuracy_mean": 0.7975,
+    "accuracy_std": 0.020808318315306263,
+    "seconds": 16.1
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 128,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.7973975963007436,
+    "f1_std": 0.015366770615051874,
+    "accuracy_mean": 0.7987500000000001,
+    "accuracy_std": 0.014589284500009656,
+    "seconds": 10.4
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0,
+      "learning_rate": 0.003,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 64,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.79721954166744,
+    "f1_std": 0.0200001159280854,
+    "accuracy_mean": 0.7929166666666667,
+    "accuracy_std": 0.01765801675034759,
+    "seconds": 12.6
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.7969698449519509,
+    "f1_std": 0.01786049972302345,
+    "accuracy_mean": 0.79625,
+    "accuracy_std": 0.020344259359556145,
+    "seconds": 19.7
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 32,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.7966800058210972,
+    "f1_std": 0.010776365025194226,
+    "accuracy_mean": 0.7954166666666668,
+    "accuracy_std": 0.013527235900623274,
+    "seconds": 11.9
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.7963839603870135,
+    "f1_std": 0.020837932105667176,
+    "accuracy_mean": 0.7966666666666666,
+    "accuracy_std": 0.01643590243609667,
+    "seconds": 21.3
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.5,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        64
+      ]
+    },
+    "f1_mean": 0.7959605949873523,
+    "f1_std": 0.022192819823483083,
+    "accuracy_mean": 0.79875,
+    "accuracy_std": 0.018754629058211472,
+    "seconds": 12.4
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.7959086128197036,
+    "f1_std": 0.01358408865200704,
+    "accuracy_mean": 0.7958333333333333,
+    "accuracy_std": 0.009223309842157785,
+    "seconds": 10.1
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.3,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.7948617940128162,
+    "f1_std": 0.02062948911878678,
+    "accuracy_mean": 0.7908333333333333,
+    "accuracy_std": 0.017209897023386142,
+    "seconds": 9.6
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 16,
+      "dense_units": [
+        64
+      ]
+    },
+    "f1_mean": 0.7938477725621016,
+    "f1_std": 0.01930604975014463,
+    "accuracy_mean": 0.79125,
+    "accuracy_std": 0.01978179578411537,
+    "seconds": 17.2
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.7908706096029329,
+    "f1_std": 0.013444079215226293,
+    "accuracy_mean": 0.7920833333333334,
+    "accuracy_std": 0.011740835669671138,
+    "seconds": 12.5
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0,
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.7892465966560822,
+    "f1_std": 0.025016910375204832,
+    "accuracy_mean": 0.7895833333333334,
+    "accuracy_std": 0.025069348260818913,
+    "seconds": 10.9
+  },
+  {
+    "config": {
+      "preprocessing": "negation_aware",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.003,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.7873858751885846,
+    "f1_std": 0.03489608007001718,
+    "accuracy_mean": 0.7945833333333333,
+    "accuracy_std": 0.020395397084200705,
+    "seconds": 10.7
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.785715129861071,
+    "f1_std": 0.01876537633148847,
+    "accuracy_mean": 0.78375,
+    "accuracy_std": 0.013333333333333327,
+    "seconds": 13.9
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.783882258118741,
+    "f1_std": 0.031326895364067964,
+    "accuracy_mean": 0.78625,
+    "accuracy_std": 0.01643590243609669,
+    "seconds": 12.5
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.0,
+      "learning_rate": 0.003,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        16
+      ]
+    },
+    "f1_mean": 0.7829781370151299,
+    "f1_std": 0.02110282560155256,
+    "accuracy_mean": 0.7808333333333333,
+    "accuracy_std": 0.01663538731473094,
+    "seconds": 17.1
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0,
+      "learning_rate": 0.01,
+      "batch_size": 32,
+      "max_len": 20,
+      "embedding_dim": 16,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.7829319535794335,
+    "f1_std": 0.02132065872014296,
+    "accuracy_mean": 0.7783333333333333,
+    "accuracy_std": 0.01889297341459107,
+    "seconds": 9.1
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 16,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.7819238313213257,
+    "f1_std": 0.014576226240939858,
+    "accuracy_mean": 0.7791666666666667,
+    "accuracy_std": 0.017677669529663723,
+    "seconds": 16.5
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 1e-05,
+      "learning_rate": 0.01,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.781097336201932,
+    "f1_std": 0.018011861746290814,
+    "accuracy_mean": 0.7820833333333334,
+    "accuracy_std": 0.015399765510480282,
+    "seconds": 10.2
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 64,
+      "max_len": 40,
+      "embedding_dim": 32,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.7787182211401233,
+    "f1_std": 0.013984995432205362,
+    "accuracy_mean": 0.7849999999999999,
+    "accuracy_std": 0.010976616560266238,
+    "seconds": 8.3
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.4,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 32,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.7737408199199296,
+    "f1_std": 0.025369329024672288,
+    "accuracy_mean": 0.7791666666666666,
+    "accuracy_std": 0.011410886614690948,
+    "seconds": 16.9
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.5,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.01,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 64,
+      "dense_units": [
+        32
+      ]
+    },
+    "f1_mean": 0.771901008250094,
+    "f1_std": 0.03658267663917456,
+    "accuracy_mean": 0.7775000000000001,
+    "accuracy_std": 0.026725196184707648,
+    "seconds": 15.0
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 64,
+      "max_len": 20,
+      "embedding_dim": 32,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.7718685227675761,
+    "f1_std": 0.039889862194551776,
+    "accuracy_mean": 0.7799999999999999,
+    "accuracy_std": 0.02127041503016704,
+    "seconds": 9.0
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.0,
+      "dropout_rate": 0.2,
+      "l2_reg": 0.0001,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        128,
+        64
+      ]
+    },
+    "f1_mean": 0.7697052385245964,
+    "f1_std": 0.032457730299094385,
+    "accuracy_mean": 0.7741666666666667,
+    "accuracy_std": 0.01674979270186813,
+    "seconds": 17.6
+  },
+  {
+    "config": {
+      "preprocessing": "stopwords_removed",
+      "embedding_dropout": 0.2,
+      "dropout_rate": 0.3,
+      "l2_reg": 0.001,
+      "learning_rate": 0.01,
+      "batch_size": 32,
+      "max_len": 40,
+      "embedding_dim": 128,
+      "dense_units": [
+        64,
+        32
+      ]
+    },
+    "f1_mean": 0.763949331845067,
+    "f1_std": 0.041991216832802256,
+    "accuracy_mean": 0.77125,
+    "accuracy_std": 0.02623346039782867,
+    "seconds": 13.6
+  }
+]
